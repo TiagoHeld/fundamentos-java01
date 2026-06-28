@@ -26,6 +26,8 @@ public class DesafioBancario {
                 4 - Sair
                 """;
 
+        System.out.println(dadosIniciais);
+
 
         while (opcao != 4) {
             System.out.println(menu);
