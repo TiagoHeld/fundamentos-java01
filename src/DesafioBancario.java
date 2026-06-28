@@ -59,14 +59,28 @@ public class DesafioBancario {
 
     private static double receberValor(double saldo, Scanner sc) {
         System.out.println("Informe o valor a receber");
-        saldo += sc.nextDouble();
+        double valorDigitado =sc.nextDouble();
+        if (valorDigitado <= 0) {
+            System.out.println("Informe um valor valido");
+            return saldo;
+        }
+        saldo += valorDigitado;
         System.out.println("Saldo atualizado R$" + saldo);
         return saldo;
     }
 
     private static double transferir(double saldo, Scanner sc) {
         System.out.println("Informe o valor a ser transferido");
-        saldo -= sc.nextDouble();
+        double valorDigitado = sc.nextDouble();
+        if (valorDigitado <= 0) {
+            System.out.println("Informe um valor valido");
+            return saldo;
+        }
+        if (saldo < valorDigitado) {
+            System.out.println("Saldo Insuficiente");
+            return saldo;
+        }
+        saldo -= valorDigitado;
         System.out.println("Saldo atualizado R$" + saldo);
         return saldo;
     }
